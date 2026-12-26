@@ -2,6 +2,8 @@
 
 **VEGAM — Every Second Matters** is an Android project exploring local journey safety, possible-incident check-ins, and road-hazard advisories. The repository currently contains an **offline fictional demo** and a separate **experimental Mappls pilot**. It is not an emergency response service and must not be relied on to detect crashes or contact anyone.
 
+**Project site:** [kurinji-eswar.github.io/VEGAM](https://kurinji-eswar.github.io/VEGAM/)
+
 > **Demo safety notice:** The offline app replays synthetic scenarios. It does not monitor real motion or location, send alerts, call emergency services, or notify contacts. Its “delivery” and inbox are local simulations on the device.
 
 ## What is in the repository
