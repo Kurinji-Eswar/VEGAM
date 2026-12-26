@@ -1,28 +1,20 @@
-# Mappls integration boundary (pass 5)
+# Mappls integration status
 
-## Verified locally
+Mappls is isolated in the standalone `:pilot` Android app (`in.vegam.demo.pilot`). The `:app` module remains the `offlineDemo` app and does not package the Mappls SDK or configuration. The earlier unconfigured `app/src/connectedPilot` sources have been removed.
 
-- `app/app1797495033325i1315394306.a.conf` and `app/app1797495033325i1315394306.a.olf` exist. Their contents were not read, printed, copied, packaged into evidence, or committed.
-- The offline build application ID is `in.vegam.demo`. The connected pilot application ID is `in.vegam.demo.pilot`.
-- The local Android debug signing certificate SHA-1 is `88:C9:10:EB:EB:39:90:D1:5B:3E:0B:FE:AD:B4:5B:4A:23:03:2F:BE`; SHA-256 is `F2:2C:74:61:DA:5D:E4:F5:5A:9F:AE:FD:73:3B:6B:16:91:78:7C:52:8A:D1:90:47:36:E4:C6:AC:DE:21:68:37`.
+The pilot declares Mappls SDK and services dependencies, processes local Mappls configuration through the module's build setup, and hosts a native MapView with lifecycle handling, diagnostics, recentering, and explicitly started/stopped GPS sampling. Configuration files and credentials are local inputs and must not be committed.
 
-## Integration status
+## Recorded device status
 
-Pass 5 staged the official supplied artifacts through `https://maven.mappls.com/repository/mappls/`: `com.mappls.services:mappls-services:1.0.0`, Mappls BOM `2.0.0`, and its resolved `com.mappls.sdk:mappls-android-sdk:9.0.0`. Android SDK Platform 35 and Build Tools 35.0.0 were installed. The official `com.mappls.services.android` plugin is now applied **only** in the separate `:pilot` Android application module because applying it to the original flavor module wrote `mappls-conf.txt` into the offline APK. The offline APK was cleaned/rebuilt and verified to contain no Mappls runtime or configuration asset.
+The pass-6 implementation notes report an Android 15 phone session in which the pilot registered and removed a location request. It returned zero GPS fixes, and the MapView remained blank/loading. There is no verified successful authentication, rendered tile, location fix, directions, search, nearby/POI, reverse-geocoding, or routing response. Build/configuration success alone does not establish API access.
 
-`:pilot` uses application ID `in.vegam.demo.pilot`, processes the existing configuration files through symlinks without reading or printing them, hosts a native `MapView` in Compose, reports `OnMapReadyCallback`/map errors, supports recentering, and starts/stops GPS sampling only from its explicit Start/End trip control. It has no message transport, SMS, or call permission. Its actual APK signer SHA-256 is `F2:2C:74:61:DA:5D:E4:F5:5A:9F:AE:FD:73:3B:6B:16:91:78:7C:52:8A:D1:90:47:36:E4:C6:AC:DE:21:68:37`, matching the supplied debug signing identity.
+The pilot has no SMS, call, or other emergency-message transport. The offline demo's alerts remain local simulations.
 
-No device reached a booted/ADB-online state, so map authentication, tiles, live GPS, directions, search, nearby/POI, reverse geocoding, and routing APIs were **not exercised**. A successful Gradle configuration-processing task is not API authentication.
+## Before relying on live services
 
-`connectedPilot` has an explicit provider boundary (`MapplsMapProvider` and `MapplsInfrastructureProvider`), network/location permissions, and a distinct application ID. It does **not** declare a guessed Mappls Maven coordinate or SDK version: no Mappls Android SDK artifact was staged in the offline Gradle cache, and no official dependency/version or console entitlement was supplied to this workspace. Adding an unverified coordinate would make the build non-reproducible and could bind the wrong SDK.
+1. Confirm the current Mappls SDK, account entitlements, package/signing configuration, and credential setup against official provider instructions.
+2. Use a dedicated device with valid credentials and network access to verify authentication, rendered maps, location fixes, and each enabled API independently.
+3. Record sanitized device output and distinguish provider failures from local demo behavior. Do not place credentials or raw configuration files in the repository.
+4. Keep emergency messaging and safety claims out of scope unless separately designed, reviewed, and validated.
 
-The adapters therefore accept a future, authorised SDK bridge and return typed `UNAVAILABLE`, `AUTHENTICATION_FAILED`, `TIMED_OUT`, or `FAILED` results instead of fabricating map/API results. The app continues to use the bundled corridor and Rescue never depends on a provider.
-
-## Required before real rendering
-
-1. Obtain the current official Mappls Android SDK documentation, Maven repository/coordinate/version, licence terms, and supported configuration installation procedure from Mappls.
-2. Register the actual connected-pilot signing certificate/package with the Mappls console and activate Maps plus each authorised Search/nearby/route API. Debug credentials do not establish release entitlement.
-3. Stage the exact SDK and transitive artifacts in the approved offline dependency mirror, pin versions/checksums, and wire the bridge with no credentials in source control.
-4. On a dedicated device, grant location permission, test authentication/network loss/timeouts, and observe traffic. No emergency delivery permission may be added.
-
-Pass 6 added MapView lifecycle forwarding and local diagnostic handling to the pilot activity, but did not authenticate or exercise an API. No API response, road restriction, route, map tile, facility capability, nearby search, directions, or reverse-geocode result was invented.
+See [provider architecture](PROVIDER_ARCHITECTURE.md) and [acceptance evidence](ACCEPTANCE_EVIDENCE.md) for the current module boundary and evidence limits.

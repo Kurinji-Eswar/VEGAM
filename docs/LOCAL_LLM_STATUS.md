@@ -1,9 +1,7 @@
-# Local LLM status
+# Local language model status
 
-The optional assistant remains disabled by default. Deterministic reviewed templates render immediately and remain the only production path in this workspace.
+The optional assistant is disabled. The Android app constructs `SafetySession` with a null runtime, so reviewed deterministic templates are the only active explanation path. Model output cannot change Rescue state.
 
-Pass 4 adds provider-independent local-inference contracts: `LocalInferenceEngine`, `ModelManager`, `ModelIntegrityVerifier` (SHA-256), `InferenceCancellation`, `MemoryPressureHandler`, `ExplanationValidator`, and `LocalSelectionRuntime`. Output is still enum-only and checked against the current incident revision and allowed facts. Faults, invalid IDs, cancellation, missing models, wrong hashes, and unsupported ABIs fall back to templates.
+The source includes provider-independent inference contracts and validation/cancellation logic, but no llama.cpp source or JNI library, model weights, model provenance/checksum record, or supported-device benchmark. `DisabledLocalInferenceEngine` does not download models or contact a cloud service.
 
-No llama.cpp source, JNI library, NDK binding, Qwen2.5-0.5B-Instruct GGUF Q4_K_M weights, licence/provenance record, or arm64 benchmark was available. `DisabledLocalInferenceEngine` never downloads or calls a cloud service. No claim of native inference integration, Tamil quality, memory use, or latency is made.
-
-Before enabling: obtain verified/licensed model bytes and checksum, stage a compatible arm64 llama.cpp JNI build, isolate it from Rescue/audio/timer work, test cancellation and low-memory on a dedicated device, and retain the model-off build as the default safety baseline.
+Before enabling inference, obtain and verify licensed model files, record checksums, stage a compatible arm64 runtime, isolate inference from safety and timer work, and validate cancellation and low-memory behavior on supported devices. No native inference, latency, memory, or Tamil-quality result is currently claimed.

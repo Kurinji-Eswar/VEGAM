@@ -108,6 +108,7 @@ Building the pilot requires the Mappls Gradle artifacts and valid local Mappls c
 - [Technical design](TECH.md)
 - [Offline plan](OFFLINE_PLAN.md)
 - [Device test plan](docs/DEVICE_TEST_PLAN.md)
+- [Implementation status](docs/IMPLEMENTATION_STATUS.md)
 - [Provider architecture](docs/PROVIDER_ARCHITECTURE.md)
 - [Optional assets and missing dependencies](docs/OPTIONAL_ASSETS.md)
 - [Acceptance evidence](docs/ACCEPTANCE_EVIDENCE.md)

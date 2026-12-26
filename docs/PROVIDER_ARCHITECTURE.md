@@ -1,12 +1,14 @@
 # Provider architecture
 
-Core provider interfaces are provider-neutral and contain no Android or Mappls SDK object: `MapProvider`, `LocationProvider`, `RoutingProvider`, `InfrastructureProvider`, `EmergencyFacilityProvider`, `RoadMatchingProvider`, and `ConnectivityMonitor`.
+The `:core` module defines provider-neutral contracts: `MapProvider`, `LocationProvider`, `RoutingProvider`, `InfrastructureProvider`, `EmergencyFacilityProvider`, `RoadMatchingProvider`, and `ConnectivityMonitor`. Contracts do not expose Android or Mappls SDK types.
 
-| Build | Map/infrastructure path | Network boundary |
+| App | Map and data path | Network boundary |
 |---|---|---|
-| `offlineDemo` | `OfflineMapProvider`, `LocalInfrastructureProvider`, bundled GeoJSON and local matching | No `INTERNET`, SMS, or call permission |
-| `connectedPilot` | `MapplsMapProvider` / `MapplsInfrastructureProvider` bridge when an authorised SDK is staged | `INTERNET`, network state, and user-granted location only; no emergency transport |
+| `:app` (`offlineDemo`) | Local fixtures and offline map/infrastructure implementations | No `INTERNET`, SMS, or call permission; no external transport |
+| `:pilot` | Separate Android application with Mappls SDK dependencies and native map view | Network and user-granted location access; no emergency transport |
 
-Every provider operation returns `ProviderResult`, including `AVAILABLE`, `OFFLINE`, `AUTHENTICATION_FAILED`, `UNAVAILABLE`, `TIMED_OUT`, and `FAILED`. Callers must present a degraded state and retain local Rescue/Prevent behavior. A provider failure cannot mutate Rescue state.
+The `:pilot` module is a standalone app, not a product flavor of `:app`. It must be tested and configured separately. Its current Mappls integration has not established successful authentication, map tiles, routing, or location fixes; see [Mappls integration](MAPPLS_INTEGRATION.md).
+
+Provider operations use `ProviderResult` states such as `AVAILABLE`, `OFFLINE`, `AUTHENTICATION_FAILED`, `UNAVAILABLE`, `TIMED_OUT`, and `FAILED`. Callers must present degraded states and keep local Rescue/Prevent behavior independent of provider results.
 
 `FacilityDiscovery` returns hospitals as sourced geographic records. Route distance/time is null unless a routing provider supplies it; `accessibilityKnown` is false in that case. It never reports ambulances, capacity, dispatch, or trauma capability.

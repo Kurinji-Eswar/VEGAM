@@ -1,68 +1,35 @@
-# VEGAM device test plan
+# Android device test plan
 
-The offline demo is fictional and does not send external messages. Use a dedicated,
-authorised Android phone with USB debugging. Installing with `adb install -r`
-preserves its existing app data. Run `--reset-demo-data` only when it is acceptable
-to clear the **VEGAM demo app's** local history for a repeatable UI run; the runner
-never wipes the phone.
+The offline demo is fictional and does not send external messages. Use a dedicated Android phone or API 35 emulator. The runner uses `adb install -r`, which preserves existing app data.
 
-## One command
+## Run the pipeline
+
+With JDK 17, Android SDK Platform 35, and `ANDROID_HOME` set:
 
 ```sh
-export ANDROID_HOME=/path/to/android-sdk
-python3 scripts/test_main_pipeline.py --sdk "$ANDROID_HOME" --serial DEVICE_SERIAL
-# For a rerun after reviewing the demo history that will be cleared:
-python3 scripts/test_main_pipeline.py --sdk "$ANDROID_HOME" --serial DEVICE_SERIAL --reset-demo-data
+python scripts/test_main_pipeline.py --sdk "$ANDROID_HOME" --serial DEVICE_SERIAL
 ```
 
-## GitHub-hosted emulator
+The runner builds the offline app and test APK, runs JVM tests and lint, checks the offline manifest/package, then installs the APKs and executes Room and UI instrumentation suites. A `--unit-only` run stops before device installation.
 
-`.github/workflows/android-emulator.yml` boots a fresh API 35 x86_64 emulator
-on an Ubuntu Actions runner and runs the same script with `--online-gradle`.
-`-PvegamOfflineOnly` excludes the Mappls pilot from this credential-free build.
-The workflow uploads the JSON command report, JVM JUnit XML, emulator logcat,
-final screenshot and activity dump as `vegam-emulator-evidence`, even on failure.
-The pass/fail gate is deterministic Android instrumentation. ARTEMIS can use
-the same booted ADB emulator for exploratory testing once its model credentials
-are configured, but it is not part of this gate.
-It is ready to execute once this tree is committed to a GitHub repository with
-Actions enabled. No GitHub run has occurred from this local uncommitted tree.
+The pipeline requires fresh demo state for its Compose UI scenario. If existing local demo history should be cleared, explicitly pass `--reset-demo-data`; it clears only package `in.vegam.demo` on the selected device. Do not use that option when the history should be kept.
 
-The runner performs static package and localisation checks, all `:core:test` JVM
-tests, offline APK/test-APK builds, lint, independent APK checks and archive CRC,
-then installs both APKs. It executes the Room persistence, reopen, migration,
-and corridor instrumentation suites individually. Finally,
-`MainPipelineDeviceTest` drives the actual Compose UI and checks Room state for:
+## GitHub Actions emulator
 
-1. Explore → recipients → start trip → moving impact → check-in.
-2. Help while offline → exactly two unique queued local alerts.
-3. Reconnect → two simulated deliveries → Meena acknowledgement.
-4. Unauthorised contact view denied → correction preserves originals.
-5. Close incident → end trip → save haptic and draft-Tamil settings.
+`.github/workflows/android-emulator.yml` provisions an API 35 x86_64 emulator and runs the same script with online Gradle dependency resolution. It uploads reports, JUnit XML, logcat, and screenshots as `vegam-emulator-evidence` when those files are produced. Review the repository's [Actions runs](https://github.com/Kurinji-Eswar/VEGAM/actions) for the current result; the workflow definition itself is not evidence of a pass.
 
-Every command and its result tail is written to `docs/evidence/automation/*.json`.
-An exit status of 0 means all steps passed; 2 means build/package failure,
-3 means device/installation failure, and 4 means instrumentation failure.
-The Android test requires fresh demo data, so an existing incident produces a
-clear precondition failure instead of silently deleting data.
+## Main UI scenario
 
-## Coverage ceiling
+`MainPipelineDeviceTest` drives the fictional flow and checks local Room state:
 
-This suite checks the main fictional flow on a real Android runtime. It does not
-validate crash-detection accuracy, real emergency delivery, Mappls authentication,
-live GPS/map tiles, audio playback, Tamil translation quality, TalkBack, process
-kill, or Android permission-revocation behavior. The pilot is a separate app and
-must be tested as a distinct device campaign. Keep the emergency-use gate closed.
+1. Explore, review recipients, start a trip, and replay a moving-impact check-in.
+2. Choose help while simulated offline and verify two unique local alert rows.
+3. Simulate reconnect, delivery, and a contact acknowledgement.
+4. Check unauthorised contact access and a correction after partial delivery.
+5. Close the incident, end the trip, and save haptic/language settings.
 
-## Current host status (24 December 2026)
+## Coverage limits
 
-`python3 scripts/check_offline_package.py` and `python3 scripts/check_localisation.py`
-passed. The new instrumentation class has **not** compiled or run here: this
-copied NixOS workspace has no Java on `PATH`, no Gradle distribution cache, and
-no attached USB device. The copied generic Linux ADB binary cannot execute on
-this host without a compatible runtime. ARTEMIS was inspected at
-`/home/rose/Downloads/agent/artemis`; its copied virtual environment had no
-Python executable. An attempted `uv run --offline artemis doctor` replaced that
-broken environment with a new incomplete one because `opencv-python` was not
-in the offline cache. ARTEMIS also requires an ADB-online device. Do not report
-the new phone flow as passing until the runner records an actual device result.
+This suite does not establish crash-detection accuracy, real alert delivery, Mappls authentication, successful live GPS, rendered map tiles, audio playback, Tamil translation quality, TalkBack acceptance, process-death recovery, or behavior under permission revocation. Test the separate `:pilot` app in a distinct device campaign. Keep emergency-use claims out of the demo.
+
+The current implementation and recorded evidence are summarised in [Acceptance evidence](ACCEPTANCE_EVIDENCE.md).

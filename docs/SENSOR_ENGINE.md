@@ -6,4 +6,4 @@
 
 The evaluator classifies experimental observations as continue, reduced monitoring, hard braking, phone-drop rejection, pothole rejection, or request-check-in. These conservative test values are **not validated crash thresholds**, cannot make medical or emergency decisions, and never trigger delivery. Only the pilot UI can display a local simulated check-in.
 
-JVM coverage verifies bounded/reordered buffers, missing sensors/GPS, hard braking, phone-drop/pothole rejection, and stationary-impact check-in. No physical sensor trace was recorded.
+JVM tests cover bounded/reordered buffers, missing sensors/GPS, hard braking, phone-drop/pothole rejection, and stationary-impact check-in. The pass-6 pilot device session produced no GPS fixes; the repository contains no validated real-world sensor trace or detector results.
