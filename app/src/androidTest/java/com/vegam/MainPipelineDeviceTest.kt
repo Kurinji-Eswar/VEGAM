@@ -56,7 +56,12 @@ class MainPipelineDeviceTest {
     }
 
     private fun state(): State = runBlocking {
-        DemoDatabase.open(context).use { db -> Codec.decode(db.store().load()!!.json) }
+        val db = DemoDatabase.open(context)
+        try {
+            Codec.decode(db.store().load()!!.json)
+        } finally {
+            db.close()
+        }
     }
 
     private fun waitFor(description: String, condition: (State) -> Boolean): State {

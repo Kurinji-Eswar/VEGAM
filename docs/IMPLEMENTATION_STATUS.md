@@ -26,7 +26,7 @@ The former `app/src/connectedPilot` source tree was not a configured app flavor.
 ## Recorded validation and its limits
 
 - The pass-6 implementation notes report 60 passing JVM tests. The current source tree contains 60 JVM `@Test` methods; this cleanup pass did not rerun them.
-- The current source tree contains 15 Android instrumentation `@Test` methods. Earlier notes report that these compiled, but were not executed. A source count is not a test result.
+- The current source tree contains 15 Android instrumentation `@Test` methods. The latest Actions run caught a compile error in `MainPipelineDeviceTest` because a Room database was used with Kotlin `use`; the database is now closed explicitly with `try/finally`. CI has not yet rerun this fix, and no instrumentation suite has been reported as executed.
 - Earlier pass-6 notes record an Android 15 device session: the pilot registered and removed its foreground GPS request as expected, but received zero location fixes and showed a blank/loading map. This did not validate GPS fixes, Mappls authentication or tiles. The referenced raw pass-6 logs/screenshots are not present in this repository.
 - GitHub Pages deployment is configured through `.github/workflows/pages.yml` and has completed successfully. The Android emulator workflow is separately defined in `.github/workflows/android-emulator.yml`; check its Actions run history for current CI results.
 
