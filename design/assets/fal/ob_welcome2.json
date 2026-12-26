@@ -1,0 +1,41 @@
+{
+ "batch": "vegam-ras-02",
+ "endpoint": "fal-ai/recraft/v3/text-to-image",
+ "args": {
+  "prompt": "a lone motorbike rider on an empty rural Indian highway at dawn, a soft protective arc of light above, wordless spot illustration, single centred scene isolated on a plain warm off-white background with lots of empty space, flat shapes, deep teal and midnight navy with one small amber accent, absolutely no text, no letters, no words, no labels, no signage, no UI, no logos",
+  "style": "digital_illustration",
+  "image_size": "square_hd",
+  "colors": [
+   {
+    "r": 250,
+    "g": 247,
+    "b": 242
+   },
+   {
+    "r": 20,
+    "g": 33,
+    "b": 61
+   },
+   {
+    "r": 15,
+    "g": 118,
+    "b": 110
+   },
+   {
+    "r": 217,
+    "g": 119,
+    "b": 6
+   }
+  ]
+ },
+ "result": {
+  "images": [
+   {
+    "url": "https://v3b.fal.media/files/b/0ab6af59/TIquAU3xOdjQCeDw6NAo4_C9AFxenM.webp",
+    "content_type": "image/webp",
+    "file_name": "TIquAU3xOdjQCeDw6NAo4_C9AFxenM.webp",
+    "file_size": null
+   }
+  ]
+ }
+}

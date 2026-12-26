@@ -1,0 +1,219 @@
+[
+ {
+  "file": "screens/html/Main.html",
+  "png": "screens/png/Main.png",
+  "title": "Home \u2014 ready",
+  "width": 390,
+  "height": 844
+ },
+ {
+  "file": "screens/html/CheckIn.html",
+  "png": "screens/png/CheckIn.png",
+  "title": "Check-in \u2014 possible crash",
+  "width": 390,
+  "height": 844
+ },
+ {
+  "file": "screens/html/Incident.html",
+  "png": "screens/png/Incident.png",
+  "title": "Incident status",
+  "width": 390,
+  "height": 844
+ },
+ {
+  "file": "screens/html/Welcome.html",
+  "png": "screens/png/Welcome.png",
+  "title": "Welcome",
+  "width": 390,
+  "height": 844
+ },
+ {
+  "file": "screens/html/Permissions.html",
+  "png": "screens/png/Permissions.png",
+  "title": "Setup \u2014 what VEGAM uses",
+  "width": 390,
+  "height": 844
+ },
+ {
+  "file": "screens/html/Recipients.html",
+  "png": "screens/png/Recipients.png",
+  "title": "Setup \u2014 who gets alerts",
+  "width": 390,
+  "height": 844
+ },
+ {
+  "file": "screens/html/HomeReduced.html",
+  "png": "screens/png/HomeReduced.png",
+  "title": "Home \u2014 reduced monitoring",
+  "width": 390,
+  "height": 844
+ },
+ {
+  "file": "screens/html/Trip.html",
+  "png": "screens/png/Trip.png",
+  "title": "Active trip",
+  "width": 390,
+  "height": 844
+ },
+ {
+  "file": "screens/html/TripReduced.html",
+  "png": "screens/png/TripReduced.png",
+  "title": "Active trip \u2014 GPS lost, low battery",
+  "width": 390,
+  "height": 844
+ },
+ {
+  "file": "screens/html/PreventCue.html",
+  "png": "screens/png/PreventCue.png",
+  "title": "Prevent \u2014 school crossing cue",
+  "width": 390,
+  "height": 844
+ },
+ {
+  "file": "screens/html/PreventQuiet.html",
+  "png": "screens/png/PreventQuiet.png",
+  "title": "Prevent \u2014 ambiguous road, cue suppressed",
+  "width": 390,
+  "height": 844
+ },
+ {
+  "file": "screens/html/TripEnded.html",
+  "png": "screens/png/TripEnded.png",
+  "title": "Trip ended",
+  "width": 390,
+  "height": 844
+ },
+ {
+  "file": "screens/html/CheckInInterrupted.html",
+  "png": "screens/png/CheckInInterrupted.png",
+  "title": "Check-in \u2014 restored after restart",
+  "width": 390,
+  "height": 844
+ },
+ {
+  "file": "screens/html/SosHold.html",
+  "png": "screens/png/SosHold.png",
+  "title": "Manual SOS \u2014 hold",
+  "width": 390,
+  "height": 844
+ },
+ {
+  "file": "screens/html/SosConfirm.html",
+  "png": "screens/png/SosConfirm.png",
+  "title": "Manual SOS \u2014 tap and confirm",
+  "width": 390,
+  "height": 844
+ },
+ {
+  "file": "screens/html/IncidentStale.html",
+  "png": "screens/png/IncidentStale.png",
+  "title": "Incident \u2014 location stale",
+  "width": 390,
+  "height": 844
+ },
+ {
+  "file": "screens/html/IncidentFailure.html",
+  "png": "screens/png/IncidentFailure.png",
+  "title": "Incident \u2014 no location, partial failure",
+  "width": 390,
+  "height": 844
+ },
+ {
+  "file": "screens/html/Offline.html",
+  "png": "screens/png/Offline.png",
+  "title": "Recovery \u2014 offline, waiting",
+  "width": 390,
+  "height": 844
+ },
+ {
+  "file": "screens/html/Expired.html",
+  "png": "screens/png/Expired.png",
+  "title": "Recovery \u2014 expired, never sent",
+  "width": 390,
+  "height": 844
+ },
+ {
+  "file": "screens/html/Correction.html",
+  "png": "screens/png/Correction.png",
+  "title": "Recovery \u2014 correction sent",
+  "width": 390,
+  "height": 844
+ },
+ {
+  "file": "screens/html/ContactInbox.html",
+  "png": "screens/png/ContactInbox.png",
+  "title": "Contact view \u2014 Meena receives the alert",
+  "width": 390,
+  "height": 844
+ },
+ {
+  "file": "screens/html/ContactAcked.html",
+  "png": "screens/png/ContactAcked.png",
+  "title": "Contact view \u2014 acknowledged",
+  "width": 390,
+  "height": 844
+ },
+ {
+  "file": "screens/html/Notifications.html",
+  "png": "screens/png/Notifications.png",
+  "title": "Lock screen notifications",
+  "width": 390,
+  "height": 844
+ },
+ {
+  "file": "screens/html/Settings.html",
+  "png": "screens/png/Settings.png",
+  "title": "Settings",
+  "width": 390,
+  "height": 844
+ },
+ {
+  "file": "screens/html/Stress360.html",
+  "png": "screens/png/Stress360.png",
+  "title": "Stress \u2014 Home at 360 dp",
+  "width": 360,
+  "height": 800
+ },
+ {
+  "file": "screens/html/Stress200.html",
+  "png": "screens/png/Stress200.png",
+  "title": "Stress \u2014 Check-in at 200% text",
+  "width": 390,
+  "height": 1300
+ },
+ {
+  "file": "screens/html/StressDark.html",
+  "png": "screens/png/StressDark.png",
+  "title": "Stress \u2014 Incident in dark mode",
+  "width": 390,
+  "height": 844
+ },
+ {
+  "file": "screens/html/StressTamil.html",
+  "png": "screens/png/StressTamil.png",
+  "title": "Stress \u2014 Check-in in Tamil",
+  "width": 390,
+  "height": 844
+ },
+ {
+  "file": "screens/html/Stress360Trip.html",
+  "png": "screens/png/Stress360Trip.png",
+  "title": "Stress \u2014 Trip with map at 360 dp",
+  "width": 360,
+  "height": 800
+ },
+ {
+  "file": "screens/html/Handoff.html",
+  "png": "screens/png/Handoff.png",
+  "title": "Screen index and Compose handoff",
+  "width": 1440,
+  "height": 2150
+ },
+ {
+  "file": "screens/html/Acceptance.html",
+  "png": "screens/png/Acceptance.png",
+  "title": "Acceptance, accessibility and gaps",
+  "width": 1440,
+  "height": 2500
+ }
+]

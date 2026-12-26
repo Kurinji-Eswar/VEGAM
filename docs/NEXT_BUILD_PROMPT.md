@@ -1,0 +1,10 @@
+# VEGAM | Next implementation pass
+
+Continue from the existing offline slice in D:\vibe\VEGAM. Read docs/IMPLEMENTATION_STATUS.md and docs/ACCEPTANCE_EVIDENCE.md first, then PRD.md, TECH.md and design/README.md. Preserve existing work and design assets. Implement and test changes, without committing or publishing.
+
+1. Reproduce the 26-test baseline. Run scripts/verify_debug_apk.py --sdk <SDK root> on each new APK. Use an available dedicated test device for instrumentation and cold launch. Never wipe a personal device. If no target exists, continue the following independent work.
+2. Close persistence gaps first. Test A04, A06, A07, A08, A12 and A21 across Room reopen. Separate process death from database reopen evidence. Quarantine pending sends on uncertain clock rollback. Add schema export and a non-destructive migration test before changing persisted data.
+3. Close A09/A18. Match synthetic geographic traces to the bundled corridor using heading, continuity and uncertainty. Test both directions, parallel roads, barriers, invalid samples, missing graph and repeated approaches. Persist bounded recap reasons and clear them on deletion. Preserve Rescue priority.
+4. Close A10/A19 with a cancellable local audio interface. Test stop on check-in, interruption and late callbacks. Extract strings and add draft Tamil resources, language and haptic settings. Mark unreviewed translations and missing recordings explicitly. Never substitute network TTS. Compare key screens to design exports at 360 dp, 200% text and dark mode when a device is available.
+5. Keep the optional assistant off by default. Connect selector cancellation to Rescue and lifecycle events. Preserve immediate templates. Only integrate native inference with verified local runtime and weights. Record missing dependencies separately.
+6. Run unit tests, offline lint, APK and test APK builds. Report exact commands, new failures, changed files, APK checksum and updated evidence per acceptance ID. Stop claiming progress at the highest level actually tested. Leave external messaging disabled.

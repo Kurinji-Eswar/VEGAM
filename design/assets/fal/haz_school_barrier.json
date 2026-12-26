@@ -1,0 +1,46 @@
+{
+ "batch": "vegam-vec-01",
+ "endpoint": "fal-ai/recraft/v3/text-to-image",
+ "args": {
+  "prompt": "single flat vector pictogram, bold simple geometry, centred, generous padding, plain warm off-white background, midnight navy and deep teal only, amber accent allowed, no text, no letters, consistent 4px stroke style, a small school building separated from a highway by a fence barrier and a service road, map-style hazard icon",
+  "style": "vector_illustration",
+  "image_size": "square_hd",
+  "colors": [
+   {
+    "r": 250,
+    "g": 247,
+    "b": 242
+   },
+   {
+    "r": 20,
+    "g": 33,
+    "b": 61
+   },
+   {
+    "r": 15,
+    "g": 118,
+    "b": 110
+   },
+   {
+    "r": 217,
+    "g": 119,
+    "b": 6
+   },
+   {
+    "r": 198,
+    "g": 40,
+    "b": 40
+   }
+  ]
+ },
+ "result": {
+  "images": [
+   {
+    "url": "https://v3b.fal.media/files/b/0ab6af3b/oE6llsCZZwOuJwtQD02l1_8gkJmVwg.svg",
+    "content_type": "image/svg+xml",
+    "file_name": "oE6llsCZZwOuJwtQD02l1_8gkJmVwg.svg",
+    "file_size": null
+   }
+  ]
+ }
+}

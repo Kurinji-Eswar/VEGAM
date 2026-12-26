@@ -1,0 +1,88 @@
+/* VEGAM tokens — generated from tokens.json */
+:root, [data-theme="light"] {
+  --canvas: #faf7f2;
+  --surface: #ffffff;
+  --surface-sunk: #f1ece3;
+  --ink: #14213d;
+  --ink-muted: #4a5568;
+  --line: #d9d2c5;
+  --line-strong: #8a8170;
+  --teal: #0f766e;
+  --on-teal: #ffffff;
+  --teal-tint: #d7eeea;
+  --teal-ink: #0b4f49;
+  --amber: #b45309;
+  --on-amber: #ffffff;
+  --amber-tint: #fcebd3;
+  --amber-ink: #7a3a00;
+  --red: #b91c1c;
+  --on-red: #ffffff;
+  --red-tint: #fbe0de;
+  --red-ink: #7f1212;
+  --navy: #14213d;
+  --scrim: rgba(20,33,61,0.56);
+  --map-land: #ece6d8;
+  --map-block: #e2d9c6;
+  --map-road: #ffffff;
+  --map-road-edge: #bcb09a;
+  --map-travelled: #0f766e;
+  --map-accuracy: #b91c1c;
+  --map-stale: #b45309;
+  --map-hazard-zone: #fcebd3;
+  --map-barrier: #14213d;
+}
+[data-theme="dark"] {
+  --canvas: #0e1626;
+  --surface: #16213a;
+  --surface-sunk: #1e2b47;
+  --ink: #f3efe8;
+  --ink-muted: #b8c0cf;
+  --line: #33415f;
+  --line-strong: #6b7a99;
+  --teal: #2bb3a3;
+  --on-teal: #04211e;
+  --teal-tint: #123d3a;
+  --teal-ink: #8be0d4;
+  --amber: #f59e0b;
+  --on-amber: #2a1600;
+  --amber-tint: #3a2a0c;
+  --amber-ink: #fcd38a;
+  --red: #f87171;
+  --on-red: #2b0606;
+  --red-tint: #3d1414;
+  --red-ink: #fecaca;
+  --navy: #f3efe8;
+  --scrim: rgba(0,0,0,0.64);
+  --map-land: #1e2b47;
+  --map-block: #16213a;
+  --map-road: #3a4a6b;
+  --map-road-edge: #56678c;
+  --map-travelled: #2bb3a3;
+  --map-accuracy: #f87171;
+  --map-stale: #f59e0b;
+  --map-hazard-zone: #3a2a0c;
+  --map-barrier: #f3efe8;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --target-min: 48px;
+  --target-main: 64px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --font-sans: Roboto, "Noto Sans Tamil", system-ui, sans-serif;
+  --font-tamil: "Noto Sans Tamil", Roboto, sans-serif;
+}
+.timer { font-family: var(--font-sans); font-size: 56px; line-height: 60px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.heading-xl { font-family: var(--font-sans); font-size: 32px; line-height: 38px; font-weight: 700; }
+.heading { font-family: var(--font-sans); font-size: 24px; line-height: 30px; font-weight: 600; }
+.title { font-family: var(--font-sans); font-size: 20px; line-height: 26px; font-weight: 600; }
+.body { font-family: var(--font-sans); font-size: 18px; line-height: 26px; font-weight: 400; }
+.label { font-family: var(--font-sans); font-size: 18px; line-height: 22px; font-weight: 600; }
+.meta { font-family: var(--font-sans); font-size: 15px; line-height: 20px; font-weight: 500; }

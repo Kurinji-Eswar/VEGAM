@@ -1,0 +1,46 @@
+{
+ "batch": "vegam-ras-01",
+ "endpoint": "fal-ai/recraft/v3/text-to-image",
+ "args": {
+  "prompt": "flat minimal editorial illustration for an Indian road-safety Android app, calm and reassuring, warm off-white background, deep teal and midnight navy shapes with small amber accents, soft geometric forms, no text, no letters, no logos, no gore, no injured people, a phone screen glowing with a single large check-in card and a soft vibration outline, no readable text",
+  "style": "digital_illustration",
+  "image_size": "square_hd",
+  "colors": [
+   {
+    "r": 250,
+    "g": 247,
+    "b": 242
+   },
+   {
+    "r": 20,
+    "g": 33,
+    "b": 61
+   },
+   {
+    "r": 15,
+    "g": 118,
+    "b": 110
+   },
+   {
+    "r": 217,
+    "g": 119,
+    "b": 6
+   },
+   {
+    "r": 198,
+    "g": 40,
+    "b": 40
+   }
+  ]
+ },
+ "result": {
+  "images": [
+   {
+    "url": "https://v3b.fal.media/files/b/0ab6af44/-r9FKgfPBeBKzZs3UXNli_JZqzwHmj.webp",
+    "content_type": "image/webp",
+    "file_name": "-r9FKgfPBeBKzZs3UXNli_JZqzwHmj.webp",
+    "file_size": null
+   }
+  ]
+ }
+}

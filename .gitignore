@@ -1,0 +1,17 @@
+.gradle/
+build/
+local.properties
+.idea/
+# Provider credentials/licence material is machine-local and must never be committed.
+app/app1797495033325i1315394306.a.conf
+app/app1797495033325i1315394306.a.olf
+pilot/app1797495033325i1315394306.a.conf
+pilot/app1797495033325i1315394306.a.olf
+
+# Mappls Android registration files
+/app*.zip
+*.a.olf
+*.a.conf
+
+# Local Mappls configuration
+pilot/src/main/assets/mappls-conf.txt

@@ -1,0 +1,41 @@
+{
+ "batch": "vegam-ppt-icons-01",
+ "endpoint": "fal-ai/recraft/v3/text-to-image",
+ "args": {
+  "prompt": "icon sheet: a precise 3 by 3 grid of nine separate flat vector icons, each centred in its own equal square cell with generous empty space between cells, plain warm off-white background, bold simple rounded geometry, consistent thick rounded strokes and fills, midnight navy and deep teal with small amber accents, no text, no letters, no numbers, no labels, no borders around cells, no brand logos. Icons in reading order: 1 a motorbike with a play triangle (start trip), 2 a smartphone with motion waves (sensors), 3 a magnifier over a jagged impact spike (impact check), 4 a round countdown timer with a question bubble (are you safe check-in), 5 a paper plane alert with a small bell (alert sent), 6 a cloud with a slash and an hourglass (waiting offline), 7 an envelope with a check mark (delivered), 8 an open eye with a check (acknowledged seen), 9 a circular arrow over a shield (correction)",
+  "style": "vector_illustration",
+  "image_size": "square_hd",
+  "colors": [
+   {
+    "r": 250,
+    "g": 247,
+    "b": 242
+   },
+   {
+    "r": 20,
+    "g": 33,
+    "b": 61
+   },
+   {
+    "r": 15,
+    "g": 118,
+    "b": 110
+   },
+   {
+    "r": 217,
+    "g": 119,
+    "b": 6
+   }
+  ]
+ },
+ "result": {
+  "images": [
+   {
+    "url": "https://v3b.fal.media/files/b/0ab6c372/-Fk6_FrVprt17XlToXBQQ_BSPz0Zlb.svg",
+    "content_type": "image/svg+xml",
+    "file_name": "-Fk6_FrVprt17XlToXBQQ_BSPz0Zlb.svg",
+    "file_size": null
+   }
+  ]
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "incident_id": "6f1a53b7-bc90-4e04-8606-1234567890ab",
+ "rider": "Ravi (fictional)",
+ "event_time_ist": "14:31",
+ "trigger": "CHECK_TIMEOUT",
+ "location": {
+  "lat": 10.7905,
+  "lon": 78.7047,
+  "accuracy_m": 35,
+  "captured_at": "2026-12-16T09:01:00Z"
+ },
+ "stale_variant": {
+  "captured_ist": "14:27",
+  "accuracy_m": 60
+ },
+ "recipients": [
+  {
+   "id": "demo-contact-1",
+   "name": "Meena Raghavan",
+   "relation": "Mother"
+  },
+  {
+   "id": "demo-contact-2",
+   "name": "Arun Kumar",
+   "relation": "Friend"
+  },
+  {
+   "id": "demo-contact-3",
+   "name": "Kavya S",
+   "relation": "pending invite"
+  }
+ ],
+ "recipient_states": [
+  "QUEUED_OFFLINE",
+  "ACCEPTED",
+  "DELIVERED",
+  "ACKNOWLEDGED",
+  "FAILED",
+  "EXPIRED",
+  "CANCELLED",
+  "CORRECTED"
+ ],
+ "checkin_seconds": 20,
+ "queue_expiry_minutes": 10
+}

@@ -1,0 +1,46 @@
+{
+ "batch": "vegam-vec-01",
+ "endpoint": "fal-ai/recraft/v3/text-to-image",
+ "args": {
+  "prompt": "app logo mark for VEGAM, a stylised letter-free shield formed by two converging road lanes with a small heartbeat at the vanishing point, flat vector app icon, deep teal and navy, no text",
+  "style": "vector_illustration",
+  "image_size": "square_hd",
+  "colors": [
+   {
+    "r": 250,
+    "g": 247,
+    "b": 242
+   },
+   {
+    "r": 20,
+    "g": 33,
+    "b": 61
+   },
+   {
+    "r": 15,
+    "g": 118,
+    "b": 110
+   },
+   {
+    "r": 217,
+    "g": 119,
+    "b": 6
+   },
+   {
+    "r": 198,
+    "g": 40,
+    "b": 40
+   }
+  ]
+ },
+ "result": {
+  "images": [
+   {
+    "url": "https://v3b.fal.media/files/b/0ab6af34/VqwTCI6M-csFlPNzAI8Xw_scxjfiVH.svg",
+    "content_type": "image/svg+xml",
+    "file_name": "VqwTCI6M-csFlPNzAI8Xw_scxjfiVH.svg",
+    "file_size": null
+   }
+  ]
+ }
+}

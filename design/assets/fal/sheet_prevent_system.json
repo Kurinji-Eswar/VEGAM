@@ -1,0 +1,41 @@
+{
+ "batch": "vegam-ppt-icons-01",
+ "endpoint": "fal-ai/recraft/v3/text-to-image",
+ "args": {
+  "prompt": "icon sheet: a precise 3 by 3 grid of nine separate flat vector icons, each centred in its own equal square cell with generous empty space between cells, plain warm off-white background, bold simple rounded geometry, consistent thick rounded strokes and fills, midnight navy and deep teal with small amber accents, no text, no letters, no numbers, no labels, no borders around cells, no brand logos. Icons in reading order: 1 a road with a location arrow snapping onto the lane (road matching), 2 a school building with a gate opening onto a road (school gate ahead), 3 a speaker with one sound wave (spoken cue), 4 a road with a fence barrier and a muted bell (no cue), 5 a folded map with a download arrow (offline map package), 6 a smartphone with a padlock (encrypted storage), 7 a server stack (pilot server), 8 a monitor with a list and chart (operator dashboard), 9 a shield with a person silhouette (privacy)",
+  "style": "vector_illustration",
+  "image_size": "square_hd",
+  "colors": [
+   {
+    "r": 250,
+    "g": 247,
+    "b": 242
+   },
+   {
+    "r": 20,
+    "g": 33,
+    "b": 61
+   },
+   {
+    "r": 15,
+    "g": 118,
+    "b": 110
+   },
+   {
+    "r": 217,
+    "g": 119,
+    "b": 6
+   }
+  ]
+ },
+ "result": {
+  "images": [
+   {
+    "url": "https://v3b.fal.media/files/b/0ab6c374/yu9Ncwr9XTq5NSXYklRwU_l30KzT1r.svg",
+    "content_type": "image/svg+xml",
+    "file_name": "yu9Ncwr9XTq5NSXYklRwU_l30KzT1r.svg",
+    "file_size": null
+   }
+  ]
+ }
+}

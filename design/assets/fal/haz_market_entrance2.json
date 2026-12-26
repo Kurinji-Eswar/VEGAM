@@ -1,0 +1,41 @@
+{
+ "batch": "vegam-vec-02",
+ "endpoint": "fal-ai/recraft/v3/text-to-image",
+ "args": {
+  "prompt": "a market stall awning beside a road edge, wordless flat vector pictogram, one simple symbol centred, thick rounded shapes, plain warm off-white background, midnight navy and deep teal with a small amber accent, no text, no letters, no maps, no frames, readable at 24 pixels",
+  "style": "vector_illustration",
+  "image_size": "square_hd",
+  "colors": [
+   {
+    "r": 250,
+    "g": 247,
+    "b": 242
+   },
+   {
+    "r": 20,
+    "g": 33,
+    "b": 61
+   },
+   {
+    "r": 15,
+    "g": 118,
+    "b": 110
+   },
+   {
+    "r": 217,
+    "g": 119,
+    "b": 6
+   }
+  ]
+ },
+ "result": {
+  "images": [
+   {
+    "url": "https://v3b.fal.media/files/b/0ab6af59/A4aTw7hOrlpLCvZhJVfiR_MOjY79Z4.svg",
+    "content_type": "image/svg+xml",
+    "file_name": "A4aTw7hOrlpLCvZhJVfiR_MOjY79Z4.svg",
+    "file_size": null
+   }
+  ]
+ }
+}
